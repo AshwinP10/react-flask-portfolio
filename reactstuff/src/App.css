@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  background-color: #f7f9fc;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.App {
+  text-align: center;
+}
+
+.MuiCard-root {
+  transition: transform 0.2s ease;
+}
+
+.MuiCard-root:hover {
+  transform: scale(1.02);
+}

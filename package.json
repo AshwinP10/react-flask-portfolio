@@ -1,0 +1,19 @@
+{
+  "name": "ashwin-fullstack-portfolio",
+  "version": "1.0.0",
+  "description": "Full-stack React + Flask application for EE461L HW4 and HW5",
+  "main": "app.py",
+  "engines": {
+    "node": "18.x",
+    "npm": "9.x"
+  },
+  "scripts": {
+    "build": "cd reactstuff && npm install && npm run build",
+    "start": "gunicorn app:app",
+    "dev": "python app.py",
+    "heroku-postbuild": "cd reactstuff && npm install && npm run build"
+  },
+  "keywords": ["react", "flask", "heroku", "fullstack"],
+  "author": "Ashwin",
+  "license": "MIT"
+}

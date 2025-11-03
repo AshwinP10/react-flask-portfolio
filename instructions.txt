@@ -1,0 +1,312 @@
+Here’s a **full, detailed transcription and expansion** of the contents from your uploaded files — **EE461L HW4_Fa24.pdf** and **EE461L HW5.pdf** — written clearly so another LLM can interpret and execute the instructions step-by-step.
+
+---
+
+## 🧾 **EE461L Homework 4 — Frontend Technologies**
+
+### **Overview**
+
+This homework introduces foundational web development skills — HTML, CSS, and JavaScript — before transitioning to React. The goal is to help students understand core frontend concepts, practice deploying a website, and begin using React for dynamic front-end development.
+
+---
+
+## **Task 1: Web Development Fundamentals**
+
+### **Objective**
+
+Create and deploy a **personal single-page website** using only **HTML** and **CSS** (no JavaScript).
+
+---
+
+### **Getting Started**
+
+1. **Set up a GitHub Pages site:**
+
+   * Create an empty GitHub repository under your account.
+   * Clone it to your local machine.
+   * Any changes you push to this repo will automatically deploy at:
+
+     ```
+     https://<your-github-username>.github.io
+     ```
+
+2. **Inside the cloned repo**, create:
+
+   * `index.html` — the homepage file.
+   * `stylesheet.css` — an external CSS file linked in the HTML `<head>`.
+
+3. **Use GitHub Pages** to deploy your static website. Every commit pushed to the `main` (or `master`) branch will automatically update your live page.
+
+---
+
+### **Requirements (1 point total, 0.1–0.2 per item)**
+
+Your webpage can contain any content (professional, personal, or hobby-related), but it must meet **all** of the following requirements:
+
+| Requirement                                                                                     | Points |
+| ----------------------------------------------------------------------------------------------- | ------ |
+| Use at least one **CSS selector** to style an HTML tag.                                         | 0.2    |
+| Create at least one **CSS class**, apply it to two or more elements, and style it.              | 0.2    |
+| Create at least one **CSS id**, apply it to one element, and style it.                          | 0.2    |
+| Use `<div>` to create at least **two sections** of content.                                     | 0.2    |
+| Use an `<a>` (anchor tag) to **link** to another website.                                       | 0.2    |
+| Use a CSS selector to **change the color** of the `<a>` link on hover.                          | 0.2    |
+| Change at least **two box model properties** (e.g., `padding`, `margin`, `border`, or `width`). | 0.2    |
+| Include at least one **image** (must be appropriate for academic context).                      | 0.2    |
+| Use a correct `<meta name="description">` tag to describe your site to search engines.          | 0.2    |
+| Successfully deploy the page to your GitHub Pages site.                                         | 0.2    |
+
+> 💡 Many of these can overlap — smart design choices can satisfy multiple requirements simultaneously.
+
+---
+
+### **Deliverable**
+
+* Submit a **link to the GitHub repository** hosting your website on **Canvas**.
+* Do **not** push new commits after the deadline until grading is complete.
+* If your GitHub Pages site is already in use for a previous project:
+
+  * Create a new repo for this assignment.
+  * Submit both your **repo link** and your **GitHub Pages site link**.
+
+---
+
+### **Optional Reading**
+
+For additional enrichment, explore **static site generators** such as:
+
+* [Jekyll](https://jekyllrb.com)
+* [Hugo](https://gohugo.io)
+
+These frameworks generate static HTML/CSS from Markdown and templates, often used for blogs or portfolio sites.
+
+---
+
+## **[Optional] Task 2: Introduction to React**
+
+### **Objective**
+
+Learn the basics of **React**, a powerful JavaScript frontend framework developed by Facebook.
+
+React allows developers to build interactive UIs through reusable components. It’s one of the most popular frameworks today, used by major companies like **Facebook, Uber, Airbnb, and Netflix**.
+
+---
+
+### **Steps**
+
+1. Install the **React toolchain** using:
+
+   ```
+   npx create-react-app tictactoe
+   ```
+2. Navigate into the new folder and verify the app works:
+
+   ```
+   cd tictactoe
+   npm start
+   ```
+
+   You should see the app at [http://localhost:3000](http://localhost:3000).
+3. Follow the **official React tutorial**:
+   [https://reactjs.org/tutorial/tutorial.html](https://reactjs.org/tutorial/tutorial.html)
+
+> ⚠️ This section is **optional** and requires **no submission**.
+
+---
+
+## **Task 3: Custom React App**
+
+### **Objective**
+
+Build your own **React frontend** related to your team project — specifically, a **Projects page**.
+
+---
+
+### **Context**
+
+You will implement the **frontend portion** of a “Projects” component, where users can:
+
+* See a list of projects they are authorized to join.
+* View checked-out hardware from each project’s hardware sets.
+* Join or leave projects.
+
+This mirrors functionality in your team project, but this homework focuses **only on the frontend**.
+
+---
+
+### **Getting Started**
+
+1. Create a new React app:
+
+   ```
+   npx create-react-app yourappname
+   ```
+2. Inside the generated project, modify the **App** component so that it renders a new custom component:
+
+   ```js
+   import Projects from './Projects';
+   ```
+3. Implement the `Projects` component and any necessary **child components** according to the requirements below.
+
+---
+
+### **Requirements (5 points total)**
+
+| Requirement                                                                            | Points |
+| -------------------------------------------------------------------------------------- | ------ |
+| Use at least **two UI components** from a library (e.g., Material UI).                 | 1      |
+| Implement at least **two custom components** other than `Projects`.                    | 1      |
+| **Reuse** at least one custom component multiple times.                                | 1      |
+| Pass **props** from a parent to a child at least twice (reused components count once). | 1      |
+| Use a **custom event handler** to modify component state at least once.                | 1      |
+
+> You may **hardcode** all state data — no database connection is needed yet.
+
+---
+
+### **Deliverable**
+
+* Submit a **.zip file** of your entire React app folder.
+* **Exclude `node_modules/`** (do not include it in your submission).
+* The project must be your **individual work**, even if the concepts are reused later in your group project.
+
+---
+
+---
+
+## 🧾 **EE461L Homework 5 — React + Flask + Heroku Integration**
+
+### **Version:** October 21, 2025
+
+### **Title:** Bringing React, Flask, and Heroku Together
+
+---
+
+### **Overview**
+
+This homework builds on Homework 4 by adding a **backend (Flask)** and deploying the **full stack application** to **Heroku**.
+
+In Homework 4, you built a frontend Projects page.
+Now you will create backend API endpoints for it and deploy the combined app.
+
+---
+
+## **Task 1: Flask Backend**
+
+### **Objective**
+
+Implement server-side logic in **Flask** to support the frontend built previously.
+
+Each function must:
+
+* Parse parameters from the request URL.
+* Return data to the frontend.
+* Trigger frontend pop-up messages showing the result.
+
+---
+
+### **Functions to Implement**
+
+1. **`checkIn_hardware(projectId, qty)`**
+
+   * Input: `projectId`, `qty` (from URL parameters)
+   * Output: Returns the project ID and quantity to the frontend.
+   * Frontend behavior: Displays pop-up:
+
+     ```
+     "<qty> hardware checked in"
+     ```
+
+2. **`checkOut_hardware(projectId, qty)`**
+
+   * Input: `projectId`, `qty`
+   * Output: Returns project ID and quantity.
+   * Frontend behavior: Displays pop-up:
+
+     ```
+     "<qty> hardware checked out"
+     ```
+
+3. **`joinProject(projectId)`**
+
+   * Input: `projectId`
+   * Output: Returns project ID.
+   * Frontend behavior: Displays pop-up:
+
+     ```
+     "Joined <projectId>"
+     ```
+
+4. **`leaveProject(projectId)`**
+
+   * Input: `projectId`
+   * Output: Returns project ID.
+   * Frontend behavior: Displays pop-up:
+
+     ```
+     "Left <projectId>"
+     ```
+
+Each function must have the **appropriate Flask route decorators** to correspond with the frontend routes.
+
+---
+
+### **Notes**
+
+* In the **team project**, these endpoints will eventually connect to **MongoDB** and perform real operations, such as:
+
+  * Checking hardware availability.
+  * Updating hardware quantities (increment/decrement).
+  * Verifying user authorization.
+  * Validating whether a user can join or leave a project.
+
+* For this assignment, you will **not connect to MongoDB**.
+  Simply define the API, parse URL parameters, and return dummy data to the frontend.
+
+---
+
+## **Task 2: Deployment with Heroku**
+
+### **Objective**
+
+Integrate **React**, **Flask**, and **Heroku** to form a complete deployment workflow.
+
+1. Ensure you have **Heroku access** via the **GitHub Student Developer Pack**.
+
+2. Follow this tutorial:
+
+   * [How to Deploy a React + Python Flask Project on Heroku](https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311)
+
+3. The tutorial explains how to:
+
+   * Combine a **React frontend** and a **Flask backend**.
+   * Configure deployment scripts.
+   * Push and deploy your full-stack app to **Heroku**.
+
+4. After deploying, verify that:
+
+   * The backend routes from Task 1 are accessible.
+   * The frontend correctly triggers each Flask endpoint.
+
+---
+
+### **Rubric (9 points total)**
+
+| Requirement                                               | Points |
+| --------------------------------------------------------- | ------ |
+| `checkIn_hardware(projectId, qty)` implemented correctly  | 1.5    |
+| `checkOut_hardware(projectId, qty)` implemented correctly | 1.5    |
+| `joinProject(projectId)` implemented correctly            | 1.5    |
+| `leaveProject(projectId)` implemented correctly           | 1.5    |
+| Successful deployment to Heroku                           | 3.0    |
+
+---
+
+### **Deliverables**
+
+Submit a **link to your live Heroku deployment** on **Canvas**.
+No additional files are required — the grader will test your app using that link.
+
+---
+
+Would you like me to format this into a **machine-readable instruction sheet** (e.g., JSON, YAML, or structured Markdown) optimized for direct ingestion by another LLM? That would make it ideal for auto-parsing and task chaining.
